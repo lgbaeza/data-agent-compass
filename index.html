@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <title>Data Agent Compass — Prescriptive Operating Framework</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- HEADER -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div class="header-brand">
+          <div class="pill-row">
+            <span class="pill pill-bq">BQ Data Agents</span>
+            <span class="pill pill-looker">Looker Data Agents</span>
+            <span class="pill pill-gemini">BQ Embebidos en Gemini</span>
+            <span class="pill pill-gold">Medallion: Bronze · Silver · Gold</span>
+          </div>
+          <h1 class="brand-title">Data Agent Compass</h1>
+          <p class="brand-subtitle">
+            <strong>A Prescriptive Operating Framework for Enterprise Data Agents &amp; Lakehouse Governance.</strong>
+            Guía vinculante en Google Cloud (Conversational Analytics API · LookML · BigQuery Studio · Gemini Enterprise) para decidir qué agente desplegar, qué capa Medallion autorizar y qué guardrails exigir según Función, Nivel y 8 criterios de gobierno.
+          </p>
+        </div>
+
+        <div class="header-actions no-print">
+          <button id="btn-theme-toggle" type="button" class="btn btn-secondary" aria-label="Cambiar tema claro u oscuro">
+            Cambiar tema
+          </button>
+          <button id="btn-poster-toggle" type="button" class="btn btn-secondary">
+            Vista Póster Completo
+          </button>
+          <button id="btn-print" type="button" class="btn btn-primary">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <nav id="main-tabs" class="tabs-bar no-print" aria-label="Secciones de Data Agent Compass">
+        <button type="button" class="tab-btn" data-tab="diagram" data-active="true">1. Diagrama Prescriptivo</button>
+        <button type="button" class="tab-btn" data-tab="matrix" data-active="false">2. Matriz Función × Nivel × Medallion</button>
+        <button type="button" class="tab-btn" data-tab="simulator" data-active="false">3. Simulador de Decisión</button>
+        <button type="button" class="tab-btn" data-tab="criteria" data-active="false">4. Criterios Adicionales &amp; Guardrails</button>
+      </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: VISUAL PRESCRIPTIVE DECISION DIAGRAM                       -->
+    <!-- ===================================================================== -->
+    <section id="section-diagram" class="section-stack">
+      <div class="card filter-bar no-print">
+        <div class="filter-label">
+          <strong>Traza una ruta prescriptiva:</strong> selecciona un perfil para resaltar su camino completo hasta el agente, la capa Medallion y sus guardrails.
+        </div>
+        <div class="filter-buttons" id="route-filters">
+          <button type="button" data-route="all" class="route-btn" data-active="true">Todas las rutas</button>
+          <button type="button" data-route="biz-exec" class="route-btn" data-active="false">Negocio · Ejecutivo</button>
+          <button type="button" data-route="biz-ops" class="route-btn" data-active="false">Negocio · Operativo</button>
+          <button type="button" data-route="tech-exec" class="route-btn" data-active="false">Tecnología · Ejecutivo</button>
+          <button type="button" data-route="tech-ops" class="route-btn" data-active="false">Tecnología · Operativo</button>
+        </div>
+      </div>
+
+      <div class="card canvas-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Árbol de Decisión Prescriptivo (5 Puertas Binarias SÍ / NO)</h2>
+            <p class="section-desc">
+              Principio rector: <strong>una sola API subyacente (Conversational Analytics API)</strong>, pero <strong>distinta capa semántica, superficie y capa Medallion</strong> según perfil y criticidad.
+            </p>
+          </div>
+          <span id="active-route-badge" class="badge-muted">Mostrando arquitectura completa</span>
+        </div>
+
+        <!-- GATE 1 -->
+        <div class="gate-block">
+          <div class="gate-heading">
+            <span class="gate-num">1</span>
+            <h3>Puerta 1 — Perfil del Usuario (Función × Nivel)</h3>
+          </div>
+          <div class="grid-4">
+            <button type="button" data-route-card="biz-exec" class="flow-node profile-card">
+              <div class="node-head">
+                <span class="node-title">Negocio · Ejecutivo</span>
+                <span class="pill pill-looker">Estratégico</span>
+              </div>
+              <p class="node-text">C-Level, VPs, Directores. Decisiones de comité, OKRs, P&amp;L y briefings.</p>
+              <div class="node-foot">Tolerancia al error: <strong class="text-error">Cero</strong></div>
+            </button>
+
+            <button type="button" data-route-card="biz-ops" class="flow-node profile-card">
+              <div class="node-head">
+                <span class="node-title">Negocio · Operativo</span>
+                <span class="pill pill-gemini">Táctico</span>
+              </div>
+              <p class="node-text">Analistas comerciales, Ops, Marketing, Finanzas, CX y Power-Users.</p>
+              <div class="node-foot">Foco: <strong>Velocidad + Gobernanza</strong></div>
+            </button>
+
+            <button type="button" data-route-card="tech-exec" class="flow-node profile-card">
+              <div class="node-head">
+                <span class="node-title">Tecnología · Ejecutivo</span>
+                <span class="pill pill-hybrid">Gobierno TI</span>
+              </div>
+              <p class="node-text">CTO, CDO, Heads of Data/Engineering. SLAs, FinOps, DORA, Agent Analytics.</p>
+              <div class="node-foot">Foco: <strong>Auditoría + Contexto TI</strong></div>
+            </button>
+
+            <button type="button" data-route-card="tech-ops" class="flow-node profile-card">
+              <div class="node-head">
+                <span class="node-title">Tecnología · Operativo</span>
+                <span class="pill pill-bq">Construcción</span>
+              </div>
+              <p class="node-text">Data/Analytics Engineers, Data Scientists, BI Devs y SREs.</p>
+              <div class="node-foot">Foco: <strong>SQL, Python, ELT, RCA</strong></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">▼</div>
+
+        <!-- GATE 2 -->
+        <div class="gate-block">
+          <div class="gate-heading">
+            <span class="gate-num">2</span>
+            <h3>Puerta 2 — Filtros Binarios Mutuamente Excluyentes (Semántica · Canal · Técnica)</h3>
+          </div>
+          <div class="grid-4">
+            <div data-routes="tech-ops" class="flow-node gate-card">
+              <div class="node-title">G1. ¿Tecnología Operativa haciendo trabajo técnico?</div>
+              <p class="node-text">SQL auditable, exploración ad-hoc, pipelines Dataform (ELT), perfilado raw o modelos Python/BQML.</p>
+              <div class="branch-yes text-bq">SÍ → BQ Data Agents (Studio)</div>
+              <div class="branch-no">NO → Pasar a Gate de Capa Gold</div>
+            </div>
+
+            <div data-routes="biz-exec biz-ops tech-exec" class="flow-node gate-card">
+              <div class="node-title">G2. ¿Datos curados en Capa GOLD y metadatos listos?</div>
+              <p class="node-text">Tablas limpias, particionadas, PII enmascarada, catálogo en Dataplex y glosario de negocio.</p>
+              <div class="branch-yes text-ok">SÍ → Habilitado para Negocio/Ejecutivo</div>
+              <div class="branch-no text-error">NO → Bloqueado (curar primero; exc. Power-User)</div>
+            </div>
+
+            <div data-routes="biz-exec biz-ops tech-exec" class="flow-node gate-card">
+              <div class="node-title">G3. ¿Exige KPI certificado / cero deriva o ya existe LookML?</div>
+              <p class="node-text">Métricas financieras, regulatorias o compartidas entre áreas que requieren cálculo determinista.</p>
+              <div class="branch-yes text-looker">SÍ → Looker Data Agents (Gold)</div>
+              <div class="branch-no">NO → Pasar a Gate de Canal (G4)</div>
+            </div>
+
+            <div data-routes="biz-exec biz-ops tech-exec" class="flow-node gate-card">
+              <div class="node-title">G4. ¿Consumo desde Gemini Enterprise?</div>
+              <p class="node-text">Chat corporativo diario sobre dominio Gold sin entrar a GCP y/o cruzando con Drive, Docs, CRM o Jira.</p>
+              <div class="branch-yes text-gemini">SÍ → BQ embebidos en Gemini (Gold)</div>
+              <div class="branch-no">NO (usuario GCP/SQL) → BQ Studio (Gold)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">▼</div>
+
+        <!-- GATE 3 -->
+        <div class="gate-block">
+          <div class="gate-heading">
+            <span class="gate-num">3</span>
+            <h3>Puerta 3 — Prescripción de Agente y Superficie de Consumo</h3>
+          </div>
+          <div class="grid-3">
+            <article data-routes="biz-exec biz-ops tech-exec" class="flow-node agent-card tint-looker">
+              <div class="agent-body">
+                <div class="node-head">
+                  <h4 class="agent-title">Looker Data Agents</h4>
+                  <span class="pill pill-looker">SSOT / BI</span>
+                </div>
+                <p class="node-text">
+                  Conversational Analytics anclado a la <strong>Capa Semántica LookML</strong>. Genera SQL determinista sin deriva de cálculo entre áreas.
+                </p>
+                <ul class="bullet-list">
+                  <li><strong>Cuándo usar:</strong> KPIs oficiales, finanzas, regulación, autoservicio BI gobernado y alta concurrencia.</li>
+                  <li><strong>Superficie:</strong> Looker UI / BI embebido <em>(opcional: publicable en Gemini Enterprise vía A2A sin duplicar lógica)</em>.</li>
+                  <li><strong>Seguridad:</strong> Hereda OAuth, <code>access_filters</code> y RLS de LookML.</li>
+                </ul>
+              </div>
+              <div class="agent-foot">
+                <span>Capa autorizada:</span>
+                <span class="pill pill-gold">SOLO GOLD</span>
+              </div>
+            </article>
+
+            <article data-routes="biz-exec biz-ops tech-exec" class="flow-node agent-card tint-gemini">
+              <div class="agent-body">
+                <div class="node-head">
+                  <h4 class="agent-title">Agentes de BQ embebidos en Gemini</h4>
+                  <span class="pill pill-gemini">Gemini Enterprise</span>
+                </div>
+                <p class="node-text">
+                  Data Agents de BigQuery publicados en <strong>Gemini Enterprise</strong> (Agent Gallery / Federated Query) con glosario y <em>Golden Queries</em>.
+                </p>
+                <ul class="bullet-list">
+                  <li><strong>Cuándo usar:</strong> Dominios Gold sin LookML consumidos en el chat diario sin entrar a GCP y/o combinados con Drive, Docs, PDFs, CRM o Jira.</li>
+                  <li><strong>Superficie:</strong> Gemini Enterprise / Agent Registry.</li>
+                  <li><strong>Seguridad:</strong> OAuth / IAM pass-through + RLS/CLS en BigQuery (cero copia).</li>
+                </ul>
+              </div>
+              <div class="agent-foot">
+                <span>Capa autorizada:</span>
+                <span class="pill pill-gold">GOLD (Silver solo Ops TI)</span>
+              </div>
+            </article>
+
+            <article data-routes="biz-ops tech-ops" class="flow-node agent-card tint-bq">
+              <div class="agent-body">
+                <div class="node-head">
+                  <h4 class="agent-title">BQ Data Agents (BigQuery Studio)</h4>
+                  <span class="pill pill-bq">Técnico / Pro</span>
+                </div>
+                <p class="node-text">
+                  Agentes nativos en <strong>BigQuery Studio</strong>: Conversational Analytics + <strong>Data Engineering Agent</strong> + <strong>Data Science Agent</strong>.
+                </p>
+                <ul class="bullet-list">
+                  <li><strong>Cuándo usar:</strong> Exploración ad-hoc con SQL auditable, RCA granular, pipelines Dataform, notebooks Python y BQML.</li>
+                  <li><strong>Superficie:</strong> BigQuery Studio / Colab Enterprise / API.</li>
+                  <li><strong>Perfil:</strong> Tecnología Operativa y Power-Users de Negocio autorizados.</li>
+                </ul>
+              </div>
+              <div class="agent-foot">
+                <span>Capa autorizada:</span>
+                <span class="pill pill-silver">SILVER · GOLD · (Bronze DE)</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">▼</div>
+
+        <!-- GATE 4 -->
+        <div class="gate-block">
+          <div class="gate-heading">
+            <span class="gate-num">4</span>
+            <h3>Puerta 4 — Políticas Prescriptivas por Capa Medallion (Lakehouse en BigQuery)</h3>
+          </div>
+          <div class="grid-3">
+            <div data-routes="tech-ops" class="flow-node medallion-card tint-bronze">
+              <div class="node-head">
+                <h4 class="node-title">Capa BRONZE (Raw / Ingesta)</h4>
+                <span class="pill pill-no">BLOQUEADA A NEGOCIO</span>
+              </div>
+              <p class="node-text">Datos crudos tal como aterrizan: duplicados, esquemas inestables, JSON anidados y PII sin enmascarar.</p>
+              <div class="medallion-rules">
+                <div><strong>Permitido:</strong> Solo <em>Data Engineering Agent</em> / BQ Studio en sandbox para perfilado, QA de ingesta y pipelines Dataform.</div>
+                <div><strong>Prohibido:</strong> Looker Data Agents, Gemini Enterprise y cualquier perfil de Negocio o Ejecutivo.</div>
+              </div>
+            </div>
+
+            <div data-routes="biz-ops tech-ops" class="flow-node medallion-card tint-silver">
+              <div class="node-head">
+                <h4 class="node-title">Capa SILVER (Curada / Conformada)</h4>
+                <span class="pill pill-warn">TÉCNICO / POWER-USER</span>
+              </div>
+              <p class="node-text">Datos limpios, deduplicados y tipados a granularidad transaccional/entidad con PII enmascarada (Policy Tags).</p>
+              <div class="medallion-rules">
+                <div><strong>Permitido:</strong> BQ Data Agents (Studio) para Data Science, RCA y descubrimiento; vistas filtradas para SRE/Ops TI en Gemini.</div>
+                <div><strong>Condicional:</strong> Negocio Operativo solo Power-Users sobre vistas gobernadas. <strong>Prohibido para Ejecutivos.</strong></div>
+              </div>
+            </div>
+
+            <div data-routes="biz-exec biz-ops tech-exec tech-ops" class="flow-node medallion-card tint-gold">
+              <div class="node-head">
+                <h4 class="node-title">Capa GOLD (Productos de Datos)</h4>
+                <span class="pill pill-ok">ESTÁNDAR PRODUCCIÓN</span>
+              </div>
+              <p class="node-text">Data Marts por dominio, agregaciones certificadas, particionadas/clusterizadas, con LookML, glosario y linaje auditado.</p>
+              <div class="medallion-rules">
+                <div><strong>Permitido:</strong> Todos los perfiles. <strong>Única capa válida</strong> para Looker Data Agents, Gemini Enterprise (Negocio) y Ejecutivos.</div>
+                <div><strong>Requisito:</strong> Descripciones completas, 10–30 <em>Golden Queries</em> y BI Engine / vistas materializadas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GATE 5 -->
+        <div class="guardrail-banner">
+          <div class="gate-heading">
+            <span class="gate-num">5</span>
+            <h3>Puerta 5 — Guardrails Obligatorios Transversales (Go-Live Gate)</h3>
+          </div>
+          <div class="grid-5">
+            <div class="mini-card">
+              <div class="mini-title">Identidad Zero-Trust</div>
+              <p>OAuth / IAM pass-through del usuario final + RLS/CLS. Nunca Service Account compartida.</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-title">Contexto &amp; Metadatos</div>
+              <p>Dataplex / Knowledge Catalog completo, sinónimos, filtros por defecto y 10–30 <em>Golden Queries</em>.</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-title">Alcance por Dominio</div>
+              <p>1 agente por dominio (5–15 tablas Gold o 1–3 Explores). Prohibido el “mega-agente global”.</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-title">FinOps &amp; Cuotas</div>
+              <p>Tablas particionadas, <code>maximum_bytes_billed</code>, reservas/Editions y BI Engine.</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-title">Observabilidad &amp; Eval</div>
+              <p>Telemetría en BigQuery (Agent Analytics / Cloud Trace) + set de evaluación continua.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTEXTUAL ROUTE DETAIL PANEL -->
+        <div id="route-detail-box" class="route-detail hidden">
+          <div class="node-head">
+            <h4 id="route-detail-title" class="agent-title"></h4>
+            <span id="route-detail-layers" class="pill pill-ok"></span>
+          </div>
+          <p id="route-detail-summary" class="detail-summary"></p>
+          <div id="route-detail-rules" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: MATRIX & TECHNICAL COMPARISON                              -->
+    <!-- ===================================================================== -->
+    <section id="section-matrix" class="section-stack hidden print-break">
+      <div class="card canvas-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Matriz Prescriptiva: Función × Nivel × Capas del Data Lake</h2>
+            <p class="section-desc">Políticas explícitas de autorización por cuadrante para eliminar acceso indebido a datos crudos y deriva semántica.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Función × Nivel</th>
+                <th>Capa Bronze</th>
+                <th>Capa Silver</th>
+                <th>Capa Gold</th>
+                <th>Agente Primario Prescrito</th>
+                <th>Alternativa / Extensión Válida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Negocio · Ejecutivo</strong>
+                  <div class="cell-sub">C-Level, VPs, Directores, Comités</div>
+                </td>
+                <td>
+                  <span class="pill pill-no">PROHIBIDO</span>
+                  <p class="cell-note">Datos sucios, PII y riesgo de cifras erróneas.</p>
+                </td>
+                <td>
+                  <span class="pill pill-no">PROHIBIDO</span>
+                  <p class="cell-note">Sin reglas certificadas; riesgo de doble interpretación.</p>
+                </td>
+                <td>
+                  <span class="pill pill-ok">OBLIGATORIO</span>
+                  <p class="cell-note">Data Marts certificados + Capa Semántica LookML.</p>
+                </td>
+                <td>
+                  <span class="pill pill-looker">Looker Data Agents</span>
+                  <p class="cell-note">KPIs oficiales, P&amp;L, OKRs y reportes de directorio.</p>
+                </td>
+                <td>
+                  <span class="pill pill-hybrid">Looker vía A2A en Gemini</span>
+                  <p class="cell-note">Briefings cruzando KPIs + Docs/Drive. Usar BQ directo en Gemini solo si no existe Looker (sobre vistas Gold cerradas).</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Negocio · Operativo</strong>
+                  <div class="cell-sub">Comercial, Ops, Marketing, Finanzas, CX</div>
+                </td>
+                <td>
+                  <span class="pill pill-no">PROHIBIDO</span>
+                  <p class="cell-note">Nunca exponer ingesta cruda a equipos de negocio.</p>
+                </td>
+                <td>
+                  <span class="pill pill-warn">SOLO POWER-USERS</span>
+                  <p class="cell-note">Vistas filtradas con PII enmascarada para detalle transaccional.</p>
+                </td>
+                <td>
+                  <span class="pill pill-ok">ESTÁNDAR (90%)</span>
+                  <p class="cell-note">Autoservicio diario, seguimiento de cartera y métricas de área.</p>
+                </td>
+                <td>
+                  <div class="pill-stack">
+                    <span class="pill pill-looker">Looker Data Agents</span>
+                    <span class="pill pill-gemini">BQ en Gemini</span>
+                  </div>
+                  <p class="cell-note">Looker para BI/KPIs del área; BQ en Gemini para trabajo diario en Workspace sin entrar a GCP y/o con Docs/CRM.</p>
+                </td>
+                <td>
+                  <span class="pill pill-bq">BQ Data Agents (Studio)</span>
+                  <p class="cell-note">Solo para Analistas Power-Users con cuota de bytes y acceso a vistas Silver/Gold.</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Tecnología · Ejecutivo</strong>
+                  <div class="cell-sub">CTO, CDO, VP Eng, Head of Data/Platform</div>
+                </td>
+                <td>
+                  <span class="pill pill-no">PROHIBIDO</span>
+                  <p class="cell-note">Logs crudos sin curar no sirven para métricas de dirección.</p>
+                </td>
+                <td>
+                  <span class="pill pill-no">NO RECOMENDADO</span>
+                  <p class="cell-note">Solo bajo excepción en revisión de incidentes críticos.</p>
+                </td>
+                <td>
+                  <span class="pill pill-ok">OBLIGATORIO</span>
+                  <p class="cell-note">Data Marts Gold de FinOps, SLAs, DORA y Agent Analytics.</p>
+                </td>
+                <td>
+                  <span class="pill pill-looker">Looker Data Agents</span>
+                  <p class="cell-note">Control auditable de costos Cloud/BQ, SLAs y adopción.</p>
+                </td>
+                <td>
+                  <span class="pill pill-gemini">BQ en Gemini Enterprise</span>
+                  <p class="cell-note">Resúmenes de plataforma cruzando telemetría Gold con Jira, post-mortems y roadmaps.</p>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Tecnología · Operativo</strong>
+                  <div class="cell-sub">Data/Analytics Eng, Data Scientists, SRE, BI Devs</div>
+                </td>
+                <td>
+                  <span class="pill pill-warn">CON GUARDRAILS</span>
+                  <p class="cell-note">Solo sandbox DE para perfilado, QA de ingesta y pipelines Dataform.</p>
+                </td>
+                <td>
+                  <span class="pill pill-ok">ESTÁNDAR PRINCIPAL</span>
+                  <p class="cell-note">Exploración granular, RCA, feature engineering y modelado ML.</p>
+                </td>
+                <td>
+                  <span class="pill pill-ok">HABILITADO</span>
+                  <p class="cell-note">Validación de métricas, QA de Data Marts y evaluación de agentes.</p>
+                </td>
+                <td>
+                  <span class="pill pill-bq">BQ Data Agents (Studio)</span>
+                  <p class="cell-note">Conversational Analytics + Data Engineering Agent + Data Science Agent.</p>
+                </td>
+                <td>
+                  <span class="pill pill-gemini">BQ en Gemini (Ops TI)</span>
+                  <p class="cell-note">SRE/Soporte L2 consultando vistas Silver/Gold de alertas + runbooks; Looker dev para Explores.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card canvas-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Comparativa Arquitectónica de los 3 Modelos de Agentes</h2>
+            <p class="section-desc">Todos comparten <code>geminidataanalytics.googleapis.com</code> (Conversational Analytics API), pero resuelven necesidades distintas.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th class="text-bq">BQ Data Agents (Studio)</th>
+                <th class="text-looker">Looker Data Agents</th>
+                <th class="text-gemini">BQ Embebidos en Gemini</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fuente / Semántica</strong></td>
+                <td>Tablas/vistas BQ + Dataplex + Instrucciones + <em>Golden Queries</em></td>
+                <td><strong>LookML</strong> (Explores, medidas, joins y definiciones deterministas)</td>
+                <td>Vistas/tablas Gold en BQ + Glosario + <em>Golden Queries</em> (Agent Registry / Federated Query)</td>
+              </tr>
+              <tr>
+                <td><strong>Riesgo de Deriva Semántica</strong></td>
+                <td><span class="pill pill-warn">Medio</span> (depende del contexto y revisión del SQL)</td>
+                <td><span class="pill pill-ok">Muy Bajo</span> (reglas compiladas en LookML)</td>
+                <td><span class="pill pill-warn">Bajo–Medio</span> (exige vistas Gold cerradas)</td>
+              </tr>
+              <tr>
+                <td><strong>SQL / Python / ML / ELT</strong></td>
+                <td>Completo (SQL editable, Colab/Notebooks, Dataform, BQML)</td>
+                <td>Abstraído (enfoque autoservicio BI)</td>
+                <td>Abstraído (enfoque lenguaje natural y productividad)</td>
+              </tr>
+              <tr>
+                <td><strong>Cruce con Docs / Apps</strong></td>
+                <td>No nativo (salvo Object Tables / BigQuery AI)</td>
+                <td>No nativo *(extensible publicando Looker vía A2A en Gemini)*</td>
+                <td><strong>Nativo</strong> (Drive, Docs, Gmail, PDFs, CRM, Jira, ServiceNow)</td>
+              </tr>
+              <tr>
+                <td><strong>Capa Medallion</strong></td>
+                <td><strong>Silver, Gold</strong> (Bronze solo DE en sandbox)</td>
+                <td><strong>Solo Gold</strong> (excepción: Explore Silver curado)</td>
+                <td><strong>Gold</strong> (Silver filtrada solo para Ops TI / SRE)</td>
+              </tr>
+              <tr>
+                <td><strong>Control de Seguridad</strong></td>
+                <td>IAM de BigQuery, RLS/CLS, Policy Tags</td>
+                <td>OAuth usuario, permisos de modelo y <code>access_filters</code></td>
+                <td>OAuth / IAM pass-through + RLS/CLS en BigQuery (cero copia)</td>
+              </tr>
+              <tr>
+                <td><strong>Cuándo NO usarlo</strong></td>
+                <td>Ejecutivos, negocio masivo sin SQL o reportes regulatorios</td>
+                <td>Exploración de tablas crudas, ML/Python o pipelines ELT</td>
+                <td>Si ya existe LookML para el KPI (no dupliques lógica en prompts) o si faltan metadatos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: INTERACTIVE PRESCRIPTIVE SIMULATOR                         -->
+    <!-- ===================================================================== -->
+    <section id="section-simulator" class="section-stack hidden">
+      <div class="sim-layout">
+        <div class="card canvas-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Simulador Prescriptivo de Caso de Uso</h2>
+              <p class="section-desc">Configura los parámetros de tu caso y obtén la recomendación vinculante de agente, capa Medallion, alertas y guardrails.</p>
+            </div>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-field">
+              <span class="sim-label">1. Función Organizacional</span>
+              <div class="opt-grid-2" data-group="func">
+                <button type="button" class="option-btn" data-value="business" data-selected="true">Negocio</button>
+                <button type="button" class="option-btn" data-value="tech" data-selected="false">Tecnología</button>
+              </div>
+            </div>
+
+            <div class="sim-field">
+              <span class="sim-label">2. Nivel de Decisión</span>
+              <div class="opt-grid-2" data-group="level">
+                <button type="button" class="option-btn" data-value="exec" data-selected="true">Ejecutivo</button>
+                <button type="button" class="option-btn" data-value="ops" data-selected="false">Operativo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <span class="sim-label">3. Criticidad Semántica y Gobernanza de KPIs</span>
+            <div class="opt-grid-3" data-group="governance">
+              <button type="button" class="option-btn option-rich" data-value="strict" data-selected="true">
+                <strong>Alta (Cero deriva)</strong>
+                <span>Finanzas, comité, regulación o LookML activo</span>
+              </button>
+              <button type="button" class="option-btn option-rich" data-value="domain" data-selected="false">
+                <strong>Media (Dominio acotado)</strong>
+                <span>Métricas claras en Gold sin modelo LookML</span>
+              </button>
+              <button type="button" class="option-btn option-rich" data-value="adhoc" data-selected="false">
+                <strong>Exploratoria / Técnica</strong>
+                <span>Descubrimiento, SQL ad-hoc, ML o pipelines</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <span class="sim-label">4. Canal de Consumo y Tipo de Fuentes</span>
+            <div class="opt-grid-3" data-group="sources">
+              <button type="button" class="option-btn option-rich" data-value="structured" data-selected="true">
+                <strong>BI / Estructuradas</strong>
+                <span>Métricas, tableros y drill-down en BI</span>
+              </button>
+              <button type="button" class="option-btn option-rich" data-value="gemini" data-selected="false">
+                <strong>Gemini Enterprise</strong>
+                <span>Chat diario sin entrar a GCP y/o con Docs, CRM, Jira</span>
+              </button>
+              <button type="button" class="option-btn option-rich" data-value="engineering" data-selected="false">
+                <strong>Consola / Code / ML</strong>
+                <span>SQL auditable, Dataform, Python o BQML</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-field">
+              <span class="sim-label">5. Granularidad del Dato</span>
+              <div class="opt-grid-3" data-group="granularity">
+                <button type="button" class="option-btn" data-value="gold" data-selected="true">Agregado</button>
+                <button type="button" class="option-btn" data-value="silver" data-selected="false">Transaccional</button>
+                <button type="button" class="option-btn" data-value="bronze" data-selected="false">Crudo / Raw</button>
+              </div>
+            </div>
+
+            <div class="sim-field">
+              <span class="sim-label">6. Madurez de Metadatos</span>
+              <div class="opt-grid-2" data-group="readiness">
+                <button type="button" class="option-btn" data-value="high" data-selected="true">Alta (Curado)</button>
+                <button type="button" class="option-btn" data-value="low" data-selected="false">Baja (Sin catálogo)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card output-card">
+          <div class="output-top">
+            <div class="output-head">
+              <h3>Prescripción Arquitectónica</h3>
+              <span id="sim-status-pill" class="pill pill-ok">AUTORIZADO</span>
+            </div>
+
+            <div id="sim-alert" class="sim-alert hidden"></div>
+
+            <div id="sim-agent-card" class="sim-result-box tint-looker">
+              <div class="sim-eyebrow">Agente Recomendado</div>
+              <div id="sim-agent-name" class="sim-result-title"></div>
+              <p id="sim-agent-why" class="node-text"></p>
+            </div>
+
+            <div class="sim-meta-grid">
+              <div class="mini-card">
+                <div class="sim-eyebrow">Capa Medallion</div>
+                <div id="sim-layer" class="sim-meta-value"></div>
+              </div>
+              <div class="mini-card">
+                <div class="sim-eyebrow">Alternativa / Extensión</div>
+                <div id="sim-alt" class="sim-meta-sub"></div>
+              </div>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-eyebrow">Guardrails Obligatorios</div>
+              <ul id="sim-guardrails" class="guardrail-list"></ul>
+            </div>
+          </div>
+
+          <div class="antipattern-box tint-error">
+            <div class="antipattern-title">Anti-patrón a evitar en este escenario</div>
+            <p id="sim-antipattern" class="node-text"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: ADDITIONAL CRITERIA, ANTI-PATTERNS & GO-LIVE GATE          -->
+    <!-- ===================================================================== -->
+    <section id="section-criteria" class="section-stack hidden print-break">
+      <div class="card canvas-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">8 Criterios Adicionales de Decisión</h2>
+            <p class="section-desc">Variables operativas y de gobierno para escalar Data Agents en producción sin incidentes de precisión, seguridad ni costos.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="criteria-card">
+            <div class="node-title">1. Tolerancia a Deriva Semántica</div>
+            <p class="node-text">¿Pueden dos áreas obtener cifras distintas para el mismo KPI?</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Si es NO (Finanzas/Regulación/OKRs) → <strong>Looker Data Agents (LookML)</strong> obligatorio.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">2. Estructurado vs. Híbrido</div>
+            <p class="node-text">¿La respuesta vive solo en tablas o cruza contratos, correos, tickets o manuales?</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Si requiere contexto documental o acciones → <strong>Gemini Enterprise</strong> (BQ Gold o Looker vía A2A).</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">3. Complejidad Analítica</div>
+            <p class="node-text">¿Cortes de KPI o análisis estadístico, Python, BQML y auditoría línea por línea del SQL?</p>
+            <div class="criteria-rule"><strong>Regla:</strong> SQL avanzado, ML o ELT → <strong>BQ Data Agents en BigQuery Studio</strong> (+ DE/DS Agents).</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">4. Canal y Fricción de Adopción</div>
+            <p class="node-text">¿El usuario trabaja en dashboards BI, consola GCP o chat corporativo diario?</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Lleva el agente al canal natural del usuario sin otorgar permisos innecesarios en GCP.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">5. Seguridad, PII y Compliance</div>
+            <p class="node-text">RLS por territorio/cartera, enmascaramiento PII y auditoría SOX/PCI/GDPR/LGPD.</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Identidad <strong>OAuth / IAM pass-through</strong> obligatoria + Policy Tags. LookML simplifica RLS complejas.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">6. Madurez de Metadatos</div>
+            <p class="node-text">Nombres legibles, descripciones en Dataplex / Knowledge Catalog y <em>Golden Queries</em>.</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Sin metadatos curados → <strong>bloquea publicación a negocio/Gemini</strong>; cura primero en Gold.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">7. FinOps y Control de Costos</div>
+            <p class="node-text">Tablas masivas sin particionar o alta concurrencia haciendo preguntas abiertas.</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Solo tablas <strong>Gold particionadas/clusterizadas</strong> + <code>maximum_bytes_billed</code> + BI Engine / Reservas.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="node-title">8. Latencia, Frescura y Escala</div>
+            <p class="node-text">¿Alta concurrencia BI con caché (Looker/PDTs) o eventos operativos near-real-time?</p>
+            <div class="criteria-rule"><strong>Regla:</strong> Alta concurrencia BI → <strong>Looker</strong>; streaming operativo → <strong>BQ Data Agent</strong> con ventana temporal obligatoria.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card canvas-card">
+          <h2 class="section-title">5 Anti-Patrones Prohibidos (Reglas No Negociables)</h2>
+          <div class="stack-sm">
+            <div class="antipattern-box tint-error">
+              <div class="antipattern-title">1. “Un solo agente para todo el Data Lake”</div>
+              <p class="node-text">Conectar decenas o cientos de tablas degrada la precisión SQL y dispara tokens. <strong>Regla:</strong> 1 agente por dominio (5–15 tablas Gold o 1–3 Explores LookML).</p>
+            </div>
+            <div class="antipattern-box tint-error">
+              <div class="antipattern-title">2. Exponer Bronze (o Silver sin curar) a Negocio o Ejecutivos</div>
+              <p class="node-text">Genera métricas contradictorias en comités y riesgo de fuga de PII. <strong>Regla:</strong> Negocio y Ejecutivos solo consumen <strong>Gold</strong>.</p>
+            </div>
+            <div class="antipattern-box tint-error">
+              <div class="antipattern-title">3. Service Account compartida con permisos amplios</div>
+              <p class="node-text">Rompe el aislamiento RLS/CLS y la auditoría por usuario. <strong>Regla:</strong> Siempre delegación de identidad del usuario final (OAuth/IAM pass-through).</p>
+            </div>
+            <div class="antipattern-box tint-error">
+              <div class="antipattern-title">4. Duplicar lógica de LookML en prompts de un BQ Data Agent</div>
+              <p class="node-text">Crea dos verdades y deuda técnica inmediata. <strong>Regla:</strong> Si el KPI ya vive en LookML, usa Looker Data Agent (directo o vía A2A en Gemini).</p>
+            </div>
+            <div class="antipattern-box tint-error">
+              <div class="antipattern-title">5. Pasar a producción sin evaluación ni telemetría</div>
+              <p class="node-text">Impide detectar regresiones o sobrecostos. <strong>Regla:</strong> Benchmark de <em>Golden Queries</em> + monitoreo continuo en <strong>BigQuery Agent Analytics</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card canvas-card">
+          <h2 class="section-title">Checklist de Pase a Producción (Go-Live Gate)</h2>
+          <p class="section-desc">Completa estos 7 controles obligatorios antes de publicar cualquier Data Agent a usuarios de negocio o en Gemini Enterprise:</p>
+          <ul class="checklist">
+            <li><span class="check-icon">✓</span><span><strong>Capa certificada:</strong> 100% de tablas en Gold (particionadas y clusterizadas) o Explores LookML aprobados.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Metadatos completos:</strong> Descripciones de negocio, glosario en Dataplex y columnas ambiguas excluidas.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Golden Queries:</strong> Mínimo 10–30 preguntas reales validadas por negocio con precisión &gt;90%.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Seguridad probada:</strong> Test con 2 usuarios de distinto rol confirmando OAuth/IAM pass-through, RLS, CLS y PII.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Límites FinOps:</strong> Cuota <code>maximum_bytes_billed</code>, filtro de fecha por defecto y alerta de gasto.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Gobierno y propiedad:</strong> Publicado y versionado en Agent Registry con Data Product Owner asignado.</span></li>
+            <li><span class="check-icon">✓</span><span><strong>Observabilidad activa:</strong> Trazas, latencia, tasa de error y costo exportados a BigQuery Agent Analytics.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span><strong>Data Agent Compass</strong> · Google Cloud Conversational Analytics API · BigQuery · Looker (LookML) · Gemini Enterprise</span>
+      <span>Regla de Oro: <strong>Gobernanza primero en Gold · Exploración técnica en Silver · Bronze solo para ingeniería.</strong></span>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

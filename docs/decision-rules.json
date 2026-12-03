@@ -1,0 +1,61 @@
+{
+  "framework": "Data Agent Compass",
+  "subtitle": "A Prescriptive Operating Framework for Enterprise Data Agents & Lakehouse Governance",
+  "version": "1.0.0",
+  "underlying_api": "geminidataanalytics.googleapis.com",
+  "agents": [
+    {
+      "id": "bq_data_agents_studio",
+      "name": "BQ Data Agents (BigQuery Studio)",
+      "surface": "BigQuery Studio / Colab Enterprise / API",
+      "semantic_foundation": "BigQuery tables/views + Dataplex Knowledge Catalog + System Instructions + Golden Queries",
+      "allowed_layers": ["silver", "gold", "bronze_sandbox_de_only"],
+      "primary_personas": ["tech_ops", "business_ops_power_user"]
+    },
+    {
+      "id": "looker_data_agents",
+      "name": "Looker Data Agents",
+      "surface": "Looker UI / Embedded BI / Optional Gemini Enterprise via A2A",
+      "semantic_foundation": "LookML Semantic Layer (Explores, Measures, Access Filters)",
+      "allowed_layers": ["gold"],
+      "primary_personas": ["business_exec", "business_ops", "tech_exec"]
+    },
+    {
+      "id": "bq_embedded_gemini",
+      "name": "Agentes de BQ embebidos en Gemini Enterprise",
+      "surface": "Gemini Enterprise (Agent Gallery / Agent Registry / Federated Query)",
+      "semantic_foundation": "Curated Gold BigQuery views (5-15 tables) + Glossary + Golden Queries",
+      "allowed_layers": ["gold", "silver_filtered_it_ops_only"],
+      "primary_personas": ["business_ops", "tech_exec", "business_exec_if_no_looker"]
+    }
+  ],
+  "medallion_policies": {
+    "bronze": {
+      "business_exec": "PROHIBITED",
+      "business_ops": "PROHIBITED",
+      "tech_exec": "PROHIBITED",
+      "tech_ops": "GUARDRAILED_SANDBOX_ONLY"
+    },
+    "silver": {
+      "business_exec": "PROHIBITED",
+      "business_ops": "POWER_USERS_GOVERNED_VIEWS_ONLY",
+      "tech_exec": "NOT_RECOMMENDED",
+      "tech_ops": "PRIMARY_STANDARD"
+    },
+    "gold": {
+      "business_exec": "MANDATORY",
+      "business_ops": "STANDARD",
+      "tech_exec": "MANDATORY",
+      "tech_ops": "ENABLED_QA_VALIDATION"
+    }
+  },
+  "go_live_gate": [
+    "100% Gold layer partitioned/clustered tables or approved LookML Explores",
+    "Complete Dataplex/Knowledge Catalog business descriptions and glossary",
+    "10-30 validated Golden Queries achieving >90% accuracy",
+    "Verified OAuth/IAM pass-through, RLS, CLS and PII Policy Tags across distinct test roles",
+    "FinOps limits active: maximum_bytes_billed, default date filters, reservations/BI Engine",
+    "Registered and versioned in Agent Registry with assigned Data Product Owner",
+    "Telemetry exported to BigQuery Agent Analytics / Cloud Trace"
+  ]
+}
